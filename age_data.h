@@ -1,21 +1,30 @@
+#ifndef AGE_DATA_H
+#define AGE_DATA_H
 
-#define CRASH_TYPES_H
+#include "csv.h"
 
-#define YEAR_MIN 2005
-#define YEAR_MAX 2024
-#define NB_YEARS 20
-
-typedef struct
+/* Un maillon représente un âge */
+typedef struct AgeStat
 {
-    int year;
-    int collision_id;
-    char vehicle_id[8];
-    int location;
-    int user_type;   // 1 conducteur, 2 passager, 3 pieton
-    int severity;    // 1 indemne, 2 tue, 3 blesse grave, 4 blesse leger
-    int gender;      // 1 masculin, 2 feminin
-    int birth_year;
-    int purpose;
-} CrashLine;
+    int age;
+
+    int nb_conducteurs;
+    int nb_passagers;
+    int nb_pietons;
+
+    int nb_hommes;
+    int nb_femmes;
+
+    struct AgeStat *suivant;
+
+} AgeStat;
+
+int ajouter_donnee_age(AgeStat **liste, DonneesCSV donnees);
+
+void afficher_statistiques_age(AgeStat *liste, int choix, int filtre);
+
+void liberer_liste_ages(AgeStat *liste);
+
+#endif
 
 
