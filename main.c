@@ -2,7 +2,6 @@
 
 #include <stdio.h>
 #include <string.h>
-#include "crash_types.h"
 #include "csv_reader.h"
 #include "year_data.h"
 
