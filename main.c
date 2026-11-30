@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 #include <string.h>
-#include "csv_reader.h"
+#include "csv.h"
 #include "year_data.h"
 
 int main(int argc, char *argv[])
