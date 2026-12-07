@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "age_data.h"
+#define LARGEUR_BARRE 40
+
 
 /* Ajoute une victime dans la liste des âges */
 int ajouter_donnee_age(AgeStat **liste, DonneesCSV donnees)
@@ -86,9 +88,6 @@ int ajouter_donnee_age(AgeStat **liste, DonneesCSV donnees)
 
     return 1;
 }
-
-
-#define LARGEUR_BARRE 40
 
 /* Donne le nombre de personnes d'un age selon le choix et le filtre */
 int compter_age(AgeStat *maillon, int choix, int filtre)
