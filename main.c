@@ -4,6 +4,8 @@
 #include <string.h>
 #include "csv.h"
 #include "year_data.h"
+#include "age_data.h"
+#include "crash_data.h"
 
 int main(int argc, char *argv[])
 {
@@ -33,9 +35,12 @@ int main(int argc, char *argv[])
     {
         year_data_run(file);
     }
-    else
+    else if (strcmp(argv[1], "AGE_DATA") == 0)
     {
-        printf("Mode %s : pas encore fait\n", argv[1]); // TODO : AGE_DATA, CRASH_DATA
+        age_data_run(file);
+    }
+    else  {
+        crash_data_run(file);
     }
 
     fclose(file);
