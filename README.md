@@ -1,4 +1,4 @@
-# cycrashtech# crashTech - Statistiques sur les accidents de la route (2005-2024)
+# CyCrashTech# - Statistiques sur les accidents de la route (2005-2024)
 
 Projet de programmation C - pré-ING2 - CY Tech - 2026-2027
 
