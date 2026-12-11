@@ -370,15 +370,18 @@ static int lire_entier(void)
     char tampon[64];
     int valeur;
 
-    if (fgets(tampon, sizeof(tampon), stdin) == NULL ||
-        sscanf(tampon, "%d", &valeur) != 1)
+    if (fgets(tampon, sizeof(tampon), stdin) == NULL)
+    {
+        return -2;
+    }
+
+    if (sscanf(tampon, "%d", &valeur) != 1 || valeur < 0)
     {
         return -1;
     }
 
     return valeur;
 }
-
 
 void crash_data_run(FILE *fichier)
 {
@@ -413,30 +416,49 @@ void crash_data_run(FILE *fichier)
         }
     }
 
-    /* CE QUI RESTE A FAIRE : pour l'instant j'ai que pu écrire le code pour faire une seule recherche du coup il faudra ajouter une boucle pour en faire plus */
-
-    printf("Annee de l'accident : ");
-    annee = lire_entier();
-    printf("Identifiant de l'accident (collision_id) : ");
-    identifiant = lire_entier();
-
-    if (annee < 0 || identifiant < 0)
+    annee = -1;
+    while (annee != 0)
     {
-        printf("Erreur : valeur invalide.\n");
-        liberer_avl(racine);
-        return;
+        printf("\nAnnee de l'accident (0 pour quitter) : ");
+        annee = lire_entier();
+
+        if (annee == -2)
+        {
+            annee = 0; /* plus rien a lire : on quitte */
+        }
+        else if (annee == -1)
+        {
+            printf("Annee invalide.\n");
+        }
+        else if (annee > 0)
+        {
+            printf("Identifiant de l'accident (collision_id) : ");
+            identifiant = lire_entier();
+
+            if (identifiant == -2)
+            {
+                annee = 0;
+            }
+            else if (identifiant == -1)
+            {
+                printf("Identifiant invalide.\n");
+            }
+            else
+            {
+                trouve = avl_chercher(racine, creer_cle(annee, identifiant));
+
+                if (trouve == NULL)
+                {
+                    printf("Aucun accident ne correspond a cette recherche.\n");
+                }
+                else
+                {
+                    afficher_accident(trouve);
+                }
+            }
+        }
     }
 
-    trouve = avl_chercher(racine, creer_cle(annee, identifiant));
-
-    if (trouve == NULL)
-    {
-        printf("Aucun accident ne correspond a cette recherche.\n");
-    }
-    else
-    {
-        afficher_accident(trouve);
-    }
-
+    printf("Au revoir ! (VEILLEZ A ROULER DOUCEMENT!!!)\n");
     liberer_avl(racine);
 }
