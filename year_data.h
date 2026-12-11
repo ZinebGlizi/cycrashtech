@@ -27,5 +27,8 @@ void afficher_statistiques(StatistiquesAnnee statistiques[], int annee);
 
 void liberer_statistiques(StatistiquesAnnee statistiques[]);
 
+void year_data_run(FILE *fichier);
+
+
 #endif
 

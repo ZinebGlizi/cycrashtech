@@ -133,3 +133,58 @@ void liberer_statistiques(StatistiquesAnnee statistiques[])
         free(statistiques[i].accidents_vus);
     }
 }
+void year_data_run(FILE *fichier)
+{
+    StatistiquesAnnee statistiques[NB_ANNEES];
+    DonneesCSV donnees;
+    char tampon[64];
+    int resultat;
+    int annee;
+ 
+    initialiser_statistiques(statistiques);
+ 
+    /* On range toutes les lignes du fichier dans le tableau */
+    while ((resultat = lire_ligne_csv(fichier, &donnees)) != 0)
+    {
+        if (resultat < 0)
+        {
+            continue; /* ligne mal formee : on l'ignore */
+        }
+ 
+        ajouter_donnee(statistiques, donnees);
+    }
+ 
+    /* Menu : on recommence jusqu'a ce que l'utilisateur tape 0 */
+    annee = -1;
+    while (annee != 0)
+    {
+        printf("\nQuelle annee voulez-vous consulter (2005 a %d) ? Tapez 0 pour quitter : ",
+               2005 + NB_ANNEES - 1);
+ 
+        if (fgets(tampon, sizeof(tampon), stdin) == NULL)
+        {
+            annee = 0; /* plus rien a lire : on quitte */
+        }
+        else if (sscanf(tampon, "%d", &annee) != 1)
+        {
+            printf("Ce n'est pas un nombre.\n");
+            annee = -1;
+        }
+        else if (annee == 0)
+        {
+            /* l'utilisateur veut quitter, la boucle va s'arreter */
+        }
+        else if (annee < 2005 || annee >= 2005 + NB_ANNEES)
+        {
+            printf("Annee invalide : il faut un nombre entre 2005 et %d.\n",
+                   2005 + NB_ANNEES - 1);
+        }
+        else
+        {
+            afficher_statistiques(statistiques, annee);
+        }
+    }
+ 
+    printf("Au revoir ! (VEILLEZ A ROULER DOUCEMENT!!!)\n");
+    liberer_statistiques(statistiques);
+}
