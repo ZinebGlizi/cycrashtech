@@ -462,3 +462,4 @@ void crash_data_run(FILE *fichier)
     printf("Au revoir ! (VEILLEZ A ROULER DOUCEMENT!!!)\n");
     liberer_avl(racine);
 }
+
