@@ -1,7 +1,10 @@
-all: cycrashtech
+CC = gcc
+CFLAGS = -Wall -Wextra
 
-cycrashtech: main.c csv.c year_data.c age_data.c crash_data.c *.h
-	gcc -Wall -Wextra -o cycrashtech main.c csv.c year_data.c age_data.c crash_data.c
+all: FORCE
+	$(CC) $(CFLAGS) -o cycrashtech main.c csv.c year_data.c age_data.c crash_data.c
+
+FORCE:
 
 clean:
 	rm -f cycrashtech
