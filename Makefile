@@ -1,7 +1,7 @@
-all: crashTech
+all: cycrashtech
 
-crashTech: main.c csv.c year_data.c age_data.c *.h
-	gcc -Wall -Wextra -o crashTech main.c csv.c year_data.c age_data.c
+crashTech: main.c csv.c year_data.c age_data.c crash_data.c *.h
+	gcc -Wall -Wextra -o cycrashtech main.c csv.c year_data.c age_data.c crash_data.c
 
 clean:
-	rm -f crashTech
+	rm -f cycrashtech
